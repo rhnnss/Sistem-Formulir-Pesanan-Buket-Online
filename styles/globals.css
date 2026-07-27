@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@config "../tailwind.config.js";
+
+@layer components {
+  /* Kartu bergaya iOS glass/gradient */
+  .glass-card {
+    @apply border-default-200 rounded-2xl border bg-white/80 shadow-md backdrop-blur-sm;
+  }
+  .dark .glass-card {
+    @apply bg-default-50/80 border-default-300;
+  }
+
+  /* Variasi dengan gradasi lembut biru */
+  .glass-card--gradient {
+    @apply bg-gradient-to-br from-sky-100 via-blue-50 to-white;
+  }
+
+  /* Item kompak berbingkai (untuk list ringkasan) */
+  .compact-item {
+    @apply bg-default-50 border-default-200 rounded-xl border p-3;
+  }
+
+  /* Badge/pill gaya iOS */
+  .pill {
+    @apply border-default-200 rounded-full border bg-white/80 px-3 py-1 text-xs font-medium shadow-sm backdrop-blur-sm;
+  }
+}
+
+/* 
+  Mencegah browser (terutama iOS Safari) melakukan zoom otomatis ketika fokus ke input.
+  Browser akan melakukan zoom jika font-size < 16px.
+*/
+@layer base {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
