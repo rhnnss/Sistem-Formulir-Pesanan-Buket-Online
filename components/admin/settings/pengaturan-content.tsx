@@ -3,10 +3,10 @@
 import { Button } from "@heroui/button";
 import {
   Modal,
-  ModalContent,
-  ModalHeader,
   ModalBody,
+  ModalContent,
   ModalFooter,
+  ModalHeader,
   useDisclosure,
 } from "@heroui/modal";
 import { Select, SelectItem } from "@heroui/select";
@@ -14,9 +14,9 @@ import { addToast } from "@heroui/toast";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import {
+  RiDeleteBin2Line,
   RiFileExcel2Fill,
   RiLogoutBoxRLine,
-  RiDeleteBin2Line,
 } from "react-icons/ri";
 
 import { AdminNavbar } from "@/components/admin/admin-navbar";
@@ -201,7 +201,12 @@ export function PengaturanContent({ toko }: PengaturanContentProps) {
       </div>
 
       {/* Export Modal */}
-      <Modal isOpen={isOpen} onClose={onClose} placement="center">
+      <Modal
+        isOpen={isOpen}
+        onClose={onClose}
+        placement="center"
+        isDismissable={false}
+      >
         <ModalContent>
           <ModalHeader className="flex flex-col gap-1">
             Export Laporan Penjualan

@@ -6,8 +6,8 @@ import { addToast } from "@heroui/toast";
 import { toPng } from "html-to-image";
 import jsPDF from "jspdf";
 import Image from "next/image";
-import { useParams, useSearchParams, useRouter } from "next/navigation";
-import { useRef, useState, useEffect } from "react";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
 import { AdminNavbar } from "@/components/admin/admin-navbar";
 import { useOrderDetail } from "@/lib/hooks/use-dashboard";
@@ -84,8 +84,8 @@ export default function InvoicePage() {
         formatPhoneForWA(customerPhone),
         waMessage,
       );
-      // Use window.location instead of window.open to avoid popup blocker
-      window.location.href = waUrl;
+      // Open WhatsApp in a new tab
+      window.open(waUrl, "_blank");
     }
   };
 
@@ -388,7 +388,7 @@ export default function InvoicePage() {
               order?.status === "in_progress" ? (
                 <div className="flex flex-col gap-1">
                   <p className="text-grey-500">Metode Pembayaran</p>
-                  <p className="text-grey-800 divide-grey-100 flex flex-col gap-1 divide-y divide-dashed font-bold">
+                  <div className="text-grey-800 divide-grey-100 flex flex-col gap-1 divide-y divide-dashed font-bold">
                     {paymentMethods?.map((pm, idx) => (
                       <div className="flex flex-col gap-0.5 py-1" key={idx}>
                         <p className="text-grey-500 font-semibold">{pm.name}</p>
@@ -400,7 +400,7 @@ export default function InvoicePage() {
                         </p>
                       </div>
                     ))}
-                  </p>
+                  </div>
                 </div>
               ) : (
                 <div className="flex flex-col gap-1">
